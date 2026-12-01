@@ -101,3 +101,4 @@
 | [ADR-0087](records/ADR-0087-bounded-resource-download-boundary.md) | Ограниченная потоковая загрузка ресурсов | resource download |
 | [ADR-0088](records/ADR-0088-http-test-support-boundary.md) | Общая поддержка HTTP-тестов | test infrastructure |
 | [ADR-0089](records/ADR-0089-bounded-vanilla-asset-http-loading.md) | Ограниченная HTTP-загрузка vanilla assets | assets |
+| [ADR-0090](records/ADR-0090-shared-monotonic-deadline-boundary.md) | Граница общего монотонного deadline | shared primitives |

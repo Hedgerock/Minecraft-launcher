@@ -1,5 +1,9 @@
 ## Unreleased
 
+### Added
+
+- Documented the shared monotonic deadline boundary
+
 ---
 
 ## v0.11.0 – Vanilla Launch Preparation

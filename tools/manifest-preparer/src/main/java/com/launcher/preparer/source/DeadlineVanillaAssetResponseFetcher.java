@@ -1,5 +1,7 @@
 package com.launcher.preparer.source;
 
+import com.launcher.common.time.MonotonicDeadline;
+
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.URI;
@@ -43,13 +45,13 @@ final class DeadlineVanillaAssetResponseFetcher implements VanillaAssetResponseF
         checkInterrupted();
 
         HttpRequest request = HttpRequest.newBuilder(uri).GET().build();
-        long startedAtNanos = System.nanoTime();
-        DeadlineVanillaAssetBodySubscriber body = new DeadlineVanillaAssetBodySubscriber(startedAtNanos, timeoutNanos);
+        MonotonicDeadline deadline = MonotonicDeadline.start(timeoutNanos);
+        DeadlineVanillaAssetBodySubscriber body = new DeadlineVanillaAssetBodySubscriber(deadline);
         CompletableFuture<HttpResponse<InputStream>> exchange =
                 client.sendAsync(request, ignored -> body);
 
         try {
-            HttpResponse<InputStream> response = awaitHeaders(exchange, startedAtNanos);
+            HttpResponse<InputStream> response = awaitHeaders(exchange, deadline);
             return new Response(response.statusCode(), response.body());
         } catch (IOException | InterruptedException | RuntimeException | Error failure) {
             abort(body, exchange, failure);
@@ -59,16 +61,16 @@ final class DeadlineVanillaAssetResponseFetcher implements VanillaAssetResponseF
 
     private HttpResponse<InputStream> awaitHeaders(
             CompletableFuture<HttpResponse<InputStream>> exchange,
-            long startedAtNanos
+            MonotonicDeadline deadline
     ) throws IOException, InterruptedException {
         try {
             HttpResponse<InputStream> response = exchange.get(
-                    remainingNanos(startedAtNanos),
+                    remainingNanos(deadline),
                     TimeUnit.NANOSECONDS
             );
 
             checkInterrupted();
-            remainingNanos(startedAtNanos);
+            remainingNanos(deadline);
             return response;
         } catch (TimeoutException cause) {
             HttpTimeoutException failure = headerTimeout();
@@ -91,8 +93,8 @@ final class DeadlineVanillaAssetResponseFetcher implements VanillaAssetResponseF
         }
     }
 
-    private long remainingNanos(long startedAtNanos) throws HttpTimeoutException {
-        long remaining = timeoutNanos - (System.nanoTime() - startedAtNanos);
+    private long remainingNanos(MonotonicDeadline deadline) throws HttpTimeoutException {
+        long remaining = deadline.remainingNanos();
 
         if (remaining <= 0) {
             throw headerTimeout();

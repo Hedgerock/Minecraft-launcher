@@ -1,5 +1,7 @@
 package com.launcher.preparer.source;
 
+import com.launcher.common.time.MonotonicDeadline;
+
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InterruptedIOException;
@@ -14,7 +16,6 @@ import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CompletionStage;
 import java.util.concurrent.Flow;
 import java.util.concurrent.TimeUnit;
-import java.util.function.LongSupplier;
 
 final class DeadlineVanillaAssetBodySubscriber
         extends InputStream
@@ -24,9 +25,6 @@ final class DeadlineVanillaAssetBodySubscriber
     private final Object monitor = new Object();
     private final Deque<ByteBuffer> pending = new ArrayDeque<>();
     private final CompletionStage<InputStream> body = CompletableFuture.completedStage(this);
-    private final long startedAtNanos;
-    private final long timeoutNanos;
-    private final LongSupplier nanoTime;
 
     private Flow.Subscription subscription;
     private boolean requestPending;
@@ -34,22 +32,10 @@ final class DeadlineVanillaAssetBodySubscriber
     private boolean closed;
     private Throwable failure;
 
-    DeadlineVanillaAssetBodySubscriber(long startedAtNanos, long timeoutNanos) {
-        this(startedAtNanos, timeoutNanos, System::nanoTime);
-    }
+    private final MonotonicDeadline deadline;
 
-    DeadlineVanillaAssetBodySubscriber(
-            long startedAtNanos,
-            long timeoutNanos,
-            LongSupplier nanoTime
-    ) {
-        if (timeoutNanos <= 0) {
-            throw new IllegalArgumentException("timeoutNanos must be positive");
-        }
-
-        this.startedAtNanos = startedAtNanos;
-        this.timeoutNanos = timeoutNanos;
-        this.nanoTime = Objects.requireNonNull(nanoTime, "nanoTime");
+    DeadlineVanillaAssetBodySubscriber(MonotonicDeadline deadline) {
+        this.deadline = Objects.requireNonNull(deadline, "deadline");
     }
 
     @Override
@@ -109,7 +95,7 @@ final class DeadlineVanillaAssetBodySubscriber
                 return;
             }
 
-            if (remainingNanos() <= 0) {
+            if (deadline.remainingNanos() <= 0) {
                 failure = timeoutFailure();
                 pending.clear();
             } else {
@@ -167,7 +153,7 @@ final class DeadlineVanillaAssetBodySubscriber
 
             synchronized (monitor) {
                 checkReadable();
-                long remaining = remainingNanos();
+                long remaining = deadline.remainingNanos();
 
                 if (!completed && remaining <= 0) {
                     throw timeoutFailure();
@@ -259,10 +245,6 @@ final class DeadlineVanillaAssetBodySubscriber
 
     private boolean isTerminal() {
         return closed || completed || failure != null;
-    }
-
-    private long remainingNanos() {
-        return timeoutNanos - (nanoTime.getAsLong() - startedAtNanos);
     }
 
     private static HttpTimeoutException timeoutFailure() {

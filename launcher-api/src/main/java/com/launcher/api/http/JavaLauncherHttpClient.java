@@ -1,6 +1,7 @@
 package com.launcher.api.http;
 
 import com.launcher.api.http.exception.HttpRequestException;
+import com.launcher.common.time.MonotonicDeadline;
 
 import java.net.URI;
 import java.net.http.HttpClient;
@@ -62,8 +63,8 @@ public class JavaLauncherHttpClient implements LauncherHttpClient {
         Objects.requireNonNull(limits, "limits");
 
         HttpRequest request = HttpRequest.newBuilder(uri).GET().build();
-        long timeoutNanos = limits.timeout().toNanos();
-        long startedAt = System.nanoTime();
+
+        MonotonicDeadline deadline = MonotonicDeadline.start(limits.timeout().toNanos());
 
         CompletableFuture<HttpResponse<T>> exchange = httpClient.sendAsync(
                 request,
@@ -86,7 +87,7 @@ public class JavaLauncherHttpClient implements LauncherHttpClient {
         );
 
         try {
-            long remainingNanos = timeoutNanos - (System.nanoTime() - startedAt);
+            long remainingNanos = deadline.remainingNanos();
 
             if (remainingNanos <= 0) {
                 throw new TimeoutException("HTTP request deadline exceeded");
@@ -94,7 +95,7 @@ public class JavaLauncherHttpClient implements LauncherHttpClient {
 
             HttpResponse<T> response = exchange.get(remainingNanos, TimeUnit.NANOSECONDS);
 
-            if (System.nanoTime() - startedAt >= timeoutNanos) {
+            if (deadline.remainingNanos() == 0) {
                 throw new TimeoutException("HTTP request deadline exceeded");
             }
 

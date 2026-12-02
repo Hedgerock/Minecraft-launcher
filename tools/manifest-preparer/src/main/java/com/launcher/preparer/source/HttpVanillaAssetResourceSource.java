@@ -1,6 +1,6 @@
 package com.launcher.preparer.source;
 
-import com.launcher.preparer.validation.VanillaAssetResourceUriValidator;
+import com.launcher.preparer.validation.VanillaResourceUriValidator;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -25,7 +25,7 @@ public final class HttpVanillaAssetResourceSource {
     }
 
     public OpenedVanillaAssetResource open(URI uri) throws IOException {
-        URI resourceUri = VanillaAssetResourceUriValidator.requireValid(uri);
+        URI resourceUri = VanillaResourceUriValidator.requireValid(uri);
 
         final VanillaAssetResponseFetcher.Response response;
 

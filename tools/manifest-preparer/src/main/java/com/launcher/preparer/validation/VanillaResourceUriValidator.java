@@ -3,9 +3,9 @@ package com.launcher.preparer.validation;
 import java.net.URI;
 import java.util.Objects;
 
-public final class VanillaAssetResourceUriValidator {
+public final class VanillaResourceUriValidator {
 
-    private VanillaAssetResourceUriValidator() {
+    private VanillaResourceUriValidator() {
     }
 
     public static URI requireValid(URI uri) {

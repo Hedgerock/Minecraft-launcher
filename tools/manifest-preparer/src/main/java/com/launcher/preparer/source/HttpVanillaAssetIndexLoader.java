@@ -3,7 +3,7 @@ package com.launcher.preparer.source;
 import com.launcher.preparer.VanillaAssetIndexReader;
 import com.launcher.preparer.model.PreparedVanillaAssetIndex;
 import com.launcher.preparer.model.VerifiedVanillaAssetIndex;
-import com.launcher.preparer.validation.VanillaAssetResourceUriValidator;
+import com.launcher.preparer.validation.VanillaResourceUriValidator;
 
 import java.io.IOException;
 import java.net.URI;
@@ -71,7 +71,7 @@ public final class HttpVanillaAssetIndexLoader {
             String expectedSha1,
             long expectedSize
     ) {
-        VanillaAssetResourceUriValidator.requireValid(uri);
+        VanillaResourceUriValidator.requireValid(uri);
         Objects.requireNonNull(expectedSha1, "expectedSha1");
 
         String sha1Pattern = "^[0-9a-f]{40}$";

@@ -2,7 +2,7 @@ package com.launcher.preparer.source;
 
 import com.launcher.preparer.VanillaAssetObjectSource;
 import com.launcher.preparer.model.VanillaAssetObject;
-import com.launcher.preparer.validation.VanillaAssetResourceUriValidator;
+import com.launcher.preparer.validation.VanillaResourceUriValidator;
 
 import java.io.IOException;
 import java.net.URI;
@@ -54,7 +54,7 @@ public final class HttpVanillaAssetObjectSource implements VanillaAssetObjectSou
     }
 
     private static URI requiredBaseUri(URI uri) {
-        URI validated = VanillaAssetResourceUriValidator.requireValid(uri);
+        URI validated = VanillaResourceUriValidator.requireValid(uri);
         String path = validated.getRawPath();
 
         if (

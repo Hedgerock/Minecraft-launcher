@@ -1,6 +1,6 @@
 package com.launcher.preparer.source;
 
-import com.launcher.preparer.validation.VanillaAssetResourceUriValidator;
+import com.launcher.preparer.validation.VanillaResourceUriValidator;
 
 import java.io.Closeable;
 import java.io.IOException;
@@ -17,7 +17,7 @@ public final class OpenedVanillaAssetResource implements Closeable {
             URI uri,
             InputStream input
     ) {
-        this.uri = VanillaAssetResourceUriValidator.requireValid(uri);
+        this.uri = VanillaResourceUriValidator.requireValid(uri);
         this.input = Objects.requireNonNull(input, "input");
     }
 

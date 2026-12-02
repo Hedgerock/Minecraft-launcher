@@ -1,6 +1,6 @@
 package com.launcher.preparer.model;
 
-import com.launcher.preparer.validation.VanillaAssetResourceUriValidator;
+import com.launcher.preparer.validation.VanillaResourceUriValidator;
 
 import java.net.URI;
 import java.util.Objects;
@@ -12,6 +12,6 @@ public record PreparedVanillaAssetIndex(
 
     public PreparedVanillaAssetIndex {
         Objects.requireNonNull(verified, "verified");
-        VanillaAssetResourceUriValidator.requireValid(uri);
+        VanillaResourceUriValidator.requireValid(uri);
     }
 }

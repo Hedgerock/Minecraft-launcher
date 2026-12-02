@@ -160,7 +160,7 @@ index и один asset object
 ## Связанные документы
 
 - [Жизненный цикл лаунчера](../architecture/launcher/launcher-lifecycle.md)
-- [ADR-0046: Определить границу результата запуска Launcher](../decisions/records/ADR-0046-launcher-launch-result-boundary.md)
+- [ADR-0046: Определить границу результата запуска Launcher](../decisions/records/0026-0050/ADR-0046-launcher-launch-result-boundary.md)
 - [Правила написания тестов](../rules/test-guidelines.md)
-- [ADR-0058: Определить границу передачи этапов presentation launch request](../decisions/records/ADR-0058-presentation-launch-phase-reporting-boundary.md)
+- [ADR-0058: Определить границу передачи этапов presentation launch request](../decisions/records/0051-0075/ADR-0058-presentation-launch-phase-reporting-boundary.md)
 - [Smoke-тест JavaFX launch flow](../testing/launcher-ui-smoke-testing.md)

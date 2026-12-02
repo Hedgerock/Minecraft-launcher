@@ -33,12 +33,12 @@
 - Усилены import-based architecture checks для launcher-core с сохранением допустимых контрактных зависимостей
 - Усилены import-based architecture checks для launcher-ui без расширения существующих allowlists
 - Добавлено regression coverage для parsing imports и подключения проверок к чтению исходных файлов
-- Выделена общая test-only поддержка разбора Java imports согласно [ADR-0083](../decisions/records/ADR-0083-architecture-test-support-boundary.md)
+- Выделена общая test-only поддержка разбора Java imports согласно [ADR-0083](../decisions/records/0076-0100/ADR-0083-architecture-test-support-boundary.md)
 - Проверки launcher-core и launcher-ui переведены на общий parser без изменения правил; добавлены самостоятельные тесты
   контракта parser и модели import
 - Добавлена import-based проверка запрета UI и JavaFX imports в launcher-app на основе общего parser
 - Добавлены regression tests для правил launcher-app, чтения исходных файлов и диагностики ошибок проверки
-- Выделена общая файловая поддержка architecture checks согласно [ADR-0084](../decisions/records/ADR-0084-architecture-source-inspection-boundary.md);
+- Выделена общая файловая поддержка architecture checks согласно [ADR-0084](../decisions/records/0076-0100/ADR-0084-architecture-source-inspection-boundary.md);
   добавлены самостоятельные regression tests
 - Проверки launcher-core, launcher-ui и launcher-app переведены на общую файловую поддержку с сохранением модульных правил
   и существующих regression-сценариев
@@ -46,22 +46,22 @@
   завершения `close()`
 - Добавлены самостоятельные regression tests тестовой поддержки; существующие сценарии подготовки assets и специализированные
   потоки для проверки ошибок чтения и ограничения объема сохранены
-- Выделена общая подготовка fake Java executable согласно [ADR-0085](../decisions/records/ADR-0085-fake-java-executable-test-support-boundary.md)
+- Выделена общая подготовка fake Java executable согласно [ADR-0085](../decisions/records/0076-0100/ADR-0085-fake-java-executable-test-support-boundary.md)
 - Launcher lifecycle integration tests и UI smoke fixture переведены на общую поддержку; добавлены самостоятельные regression
   tests подготовки executable и его контролируемого поведения
 - Завершена ревизия подтвержденных повторов тестовой инфраструктуры в согласованном scope стабилизации
 - Оставшиеся HTTP fixtures, directory providers и recording doubles сохранены локальными с учетом различий проверяемого
   поведения и управления lifecycle
 - Реализованы ограничения времени и объема HTTP-загрузки манифеста и подписи согласно
-    [ADR-0086](../decisions/records/ADR-0086-bounded-manifest-http-loading.md)
+    [ADR-0086](../decisions/records/0076-0100/ADR-0086-bounded-manifest-http-loading.md)
 - Добавлены регрессионные проверки ограничения размера, истечения времени до заголовков и при чтении тела,
   отмены обмена и сохранения флага прерывания
 - Реализованы ограничения времени HTTP-загрузки и размера ресурсов до замены назначения согласно
-  [ADR-0087](../decisions/records/ADR-0087-bounded-resource-download-boundary.md)
-- Выделена общая поддержка HTTP-тестов согласно [ADR-0088](../decisions/records/ADR-0088-http-test-support-boundary.md);
+  [ADR-0087](../decisions/records/0076-0100/ADR-0087-bounded-resource-download-boundary.md)
+- Выделена общая поддержка HTTP-тестов согласно [ADR-0088](../decisions/records/0076-0100/ADR-0088-http-test-support-boundary.md);
   существующие сценарии переведены на общий сервер с сохранением проверок потребителей
 - Реализованы ограничения времени и размера HTTP-загрузки vanilla assets согласно
-  [ADR-0089](../decisions/records/ADR-0089-bounded-vanilla-asset-http-loading.md)
+  [ADR-0089](../decisions/records/0076-0100/ADR-0089-bounded-vanilla-asset-http-loading.md)
 - Проведена итоговая сверка кода и документации в согласованных границах стабилизации; уточнен инвариант L-5
 - Завершение стабилизации подтверждено локальной проверкой и полным CI на Windows и Linux
 

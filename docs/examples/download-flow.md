@@ -295,4 +295,4 @@ D-7
 - [`download-events.md`](../event-flow/download-events.md) - контракт событий жизненного цикла загрузки
 - [`verification-flow.md`](verification-flow.md) - поток проверки файлов
 - [`operation-model.md`](../architecture/operation/operation-model.md) - общая модель выполнения `Operation`
-- [ADR-0087: Определить границу ограниченной загрузки ресурсов](../decisions/records/ADR-0087-bounded-resource-download-boundary.md)
+- [ADR-0087: Определить границу ограниченной загрузки ресурсов](../decisions/records/0076-0100/ADR-0087-bounded-resource-download-boundary.md)

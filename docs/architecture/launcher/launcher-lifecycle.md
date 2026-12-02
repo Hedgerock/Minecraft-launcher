@@ -211,8 +211,8 @@ launcher process
 
 Связанные документы
 
-- [ADR-0003 Launcher Engine Responsibility](../../decisions/records/ADR-0003-launcher-engine-responsibility.md)
-- [ADR-0007 Context Ownership](../../decisions/records/ADR-0007-context-ownership.md)
+- [ADR-0003 Launcher Engine Responsibility](../../decisions/records/0001-0025/ADR-0003-launcher-engine-responsibility.md)
+- [ADR-0007 Context Ownership](../../decisions/records/0001-0025/ADR-0007-context-ownership.md)
 - [RFC-0002 Session Lifecycle Management](../../rfc/RFC-0002-session-lifecycle-management.md)
 - [RFC-0003 Task Lifecycle](../../rfc/RFC-0003-task-lifecycle.md)
 

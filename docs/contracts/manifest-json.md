@@ -22,7 +22,7 @@
 `HttpManifestClient` предоставляет оба способа загрузки манифеста по `manifestUri`
 
 HTTP-загрузка манифеста и подписи ограничена согласно
-[ADR-0086](../decisions/records/ADR-0086-bounded-manifest-http-loading.md)
+[ADR-0086](../decisions/records/0076-0100/ADR-0086-bounded-manifest-http-loading.md)
 
 - Манифест — до 32 МиБ за 30 секунд на запрос
 - Бинарная подпись — до 64 байт за 10 секунд на запрос

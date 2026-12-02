@@ -28,7 +28,7 @@
 
 ## Выполнено
 
-- Правила безопасности `ResourceEntry.path` зафиксированы в [ADR-0016](../decisions/records/ADR-0016-resource-path-safety.md) и реализованы через общий `ResourcePathResolver`
+- Правила безопасности `ResourceEntry.path` зафиксированы в [ADR-0016](../decisions/records/0001-0025/ADR-0016-resource-path-safety.md) и реализованы через общий `ResourcePathResolver`
 - Введен минимальный quality gate для проверки кода и документации
 - Зафиксированы правила написания ADR
 - Зафиксированы правила написания git commits
@@ -66,4 +66,4 @@
 - Завершен milestone `v0.11.0-vanilla-launch-preparation`; подробные итоги зафиксированы
   в [ретроспективе vanilla launch preparation](../retrospective/2026-11-vanilla-launch-preparation.md)
 - Общий монотонный deadline подключен в `launcher-api` и `launcher-preparer` согласно
-  [ADR-0090](../decisions/records/ADR-0090-shared-monotonic-deadline-boundary.md)
+  [ADR-0090](../decisions/records/0076-0100/ADR-0090-shared-monotonic-deadline-boundary.md)

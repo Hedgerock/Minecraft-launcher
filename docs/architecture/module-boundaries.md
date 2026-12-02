@@ -49,7 +49,7 @@
 
 `launcher-downloader` владеет реализацией скачивания и деталями работы с сетью/файловой системой.
 Определяет ограничения получения одного ресурса и проверяет его размер до замены локального
-назначения согласно [ADR-0087](../decisions/records/ADR-0087-bounded-resource-download-boundary.md)
+назначения согласно [ADR-0087](../decisions/records/0076-0100/ADR-0087-bounded-resource-download-boundary.md)
 
 Сетевые лимиты и правила потоковой записи не передаются в `launcher-core`
 
@@ -216,7 +216,7 @@ assembly напрямую
 `HttpVanillaAssetResourceSource` получает ресурсы по допустимым HTTPS URI и отклоняет HTTP-перенаправления
 
 `launcher-preparer` ограничивает HTTP-загрузку каждого ресурса одним deadline от отправки запроса до завершения тела
-согласно [ADR-0089](../decisions/records/ADR-0089-bounded-vanilla-asset-http-loading.md)
+согласно [ADR-0089](../decisions/records/0076-0100/ADR-0089-bounded-vanilla-asset-http-loading.md)
 
 По умолчанию общий deadline составляет 2 минуты, а время установления соединения ограничено 5 секундами
 
@@ -346,7 +346,7 @@ environment variables, system properties, process output или process state
 `launcher-auth` остается зарезервированным модулем и подключен к Gradle build
 
 Исходный reserved status `launcher-auth`, `launcher-common` и `launcher-ui` зафиксирован в
-[ADR-0037](../decisions/records/ADR-0037-reserved-modules-policy.md)
+[ADR-0037](../decisions/records/0026-0050/ADR-0037-reserved-modules-policy.md)
 
 `launcher-ui` больше не является reserved module
 
@@ -354,7 +354,7 @@ environment variables, system properties, process output или process state
 scope без полноценной UI state model
 
 `launcher-common` используется для подтвержденных общих примитивов согласно
-[ADR-0090](../decisions/records/ADR-0090-shared-monotonic-deadline-boundary.md)
+[ADR-0090](../decisions/records/0076-0100/ADR-0090-shared-monotonic-deadline-boundary.md)
 
 `MonotonicDeadline` вычисляет остаток временного бюджета для `launcher-api` и `launcher-preparer`
 
@@ -440,7 +440,7 @@ Fixture не запускает процесс и не управляет его
 
 Тестовая поддержка не входит в runtime classpath приложения
 
-Граница определена в [ADR-0085](../decisions/records/ADR-0085-fake-java-executable-test-support-boundary.md)
+Граница определена в [ADR-0085](../decisions/records/0076-0100/ADR-0085-fake-java-executable-test-support-boundary.md)
 
 ---
 
@@ -461,7 +461,7 @@ launcher-api, launcher-downloader, launcher-app и launcher-ui
 
 Тестовая поддержка не входит в runtime classpath приложения
 
-Граница определена в [ADR-0088](../decisions/records/ADR-0088-http-test-support-boundary.md)
+Граница определена в [ADR-0088](../decisions/records/0076-0100/ADR-0088-http-test-support-boundary.md)
 
 ---
 

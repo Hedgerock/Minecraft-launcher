@@ -39,17 +39,17 @@ Launcher загружает манифест, использует его мет
 Ограничение manifest URI схемами HTTP(S), безопасное разрешение относительных путей, проверка размера и SHA-256 ресурсов
 защищают отдельные границы, но сами по себе не подтверждают происхождение манифеста
 
-Владелец публикации определен согласно [ADR-0066](../decisions/records/ADR-0066-publisher-managed-manifest-source-boundary.md)
+Владелец публикации определен согласно [ADR-0066](../decisions/records/0051-0075/ADR-0066-publisher-managed-manifest-source-boundary.md)
 
-Граница принятия загруженного управляемого манифеста зафиксирована в [ADR-0069](../decisions/records/ADR-0069-managed-manifest-acceptance-boundary.md)
+Граница принятия загруженного управляемого манифеста зафиксирована в [ADR-0069](../decisions/records/0051-0075/ADR-0069-managed-manifest-acceptance-boundary.md)
 
-Требование проверки подписи исходных байтов управляемого манифеста зафиксировано в [ADR-0070](../decisions/records/ADR-0070-managed-manifest-authenticity-boundary.md)
+Требование проверки подписи исходных байтов управляемого манифеста зафиксировано в [ADR-0070](../decisions/records/0051-0075/ADR-0070-managed-manifest-authenticity-boundary.md)
 
-Контракт доставки подписи и формат доверенного публичного ключа определены в [ADR-0071](../decisions/records/ADR-0071-managed-manifest-signature-delivery-contract.md)
+Контракт доставки подписи и формат доверенного публичного ключа определены в [ADR-0071](../decisions/records/0051-0075/ADR-0071-managed-manifest-signature-delivery-contract.md)
 
 Базовая проверка подписи управляемого манифеста реализована и подключена в application assembly
 
-Политика допустимых URI ресурсов управляемого манифеста зафиксирована в [ADR-0073](../decisions/records/ADR-0073-managed-manifest-resource-uri-boundary.md)
+Политика допустимых URI ресурсов управляемого манифеста зафиксирована в [ADR-0073](../decisions/records/0051-0075/ADR-0073-managed-manifest-resource-uri-boundary.md)
 и реализована при принятии манифеста и загрузке ресурсов
 
 Действительные URI публикации и доверенный публичный ключ пока не поставляются вместе с приложением
@@ -60,7 +60,7 @@ Launcher загружает манифест, использует его мет
 К этим вопросам следует вернуться до допуска пользовательского запуска с внешним манифестом
 
 Проверка фактического назначения при локальной записи реализована согласно
-[ADR-0074](../decisions/records/ADR-0074-local-resource-write-boundary.md)
+[ADR-0074](../decisions/records/0051-0075/ADR-0074-local-resource-write-boundary.md)
 
 Существующие перенаправления каталогов допускаются, если фактическое назначение остается внутри доверенного корня
 
@@ -137,7 +137,7 @@ Foundation stabilization завершена
 
 Изменения фундамента и дополнительные автоматические проверки определяются по результатам ревизии, а не выбираются заранее
 
-Исходная политика reserved modules зафиксирована в [ADR-0037](../decisions/records/ADR-0037-reserved-modules-policy.md)
+Исходная политика reserved modules зафиксирована в [ADR-0037](../decisions/records/0026-0050/ADR-0037-reserved-modules-policy.md)
 
 - `launcher-auth` зарезервирован для будущего authentication flow
 - `launcher-ui` активирован как минимальный presentation module после реализации presentation launch boundary
@@ -177,7 +177,7 @@ Launcher пока не имеет общей политики структури
 диагностику за пределами локального launcher process
 
 Локальная диагностика неожиданных сбоев принятого presentation launch request реализована согласно
-[ADR-0057](../decisions/records/ADR-0057-presentation-launch-diagnostics-boundary.md)
+[ADR-0057](../decisions/records/0051-0075/ADR-0057-presentation-launch-diagnostics-boundary.md)
 
 Она фиксирует источник сбоя и тип исключения, не передавая техническую причину в UI и не выводя исходное сообщение исключения
 
@@ -197,7 +197,7 @@ Launcher пока не имеет общей политики структури
 - к какому типу относится ошибка: network, manifest, hash, storage, permission или runtime
 
 Минимальное presentation-safe отображение launch failure реализовано в presentation layer согласно
-[ADR-0055](../decisions/records/ADR-0055-presentation-launch-failure-boundary.md)
+[ADR-0055](../decisions/records/0051-0075/ADR-0055-presentation-launch-failure-boundary.md)
 
 Расширенная классификация ошибок, recovery behavior и retry policy остаются перспективными направлениями
 

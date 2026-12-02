@@ -4,8 +4,8 @@
 
 ## Текущий план
 
-- Определить границу подготовки проверенных vanilla artifacts для технического запуска Minecraft 1.21.1,
-  начиная с client artifact
+- Реализовать подготовку vanilla client artifact для Minecraft 1.21.1 согласно
+  [ADR-0091](../decisions/records/0076-0100/ADR-0091-vanilla-client-artifact-preparation-boundary.md)
 - Другие направления library/native flow возобновлять после появления подтвержденного сценария
 
 ---
@@ -82,23 +82,23 @@ Library/native flow доведен до состояния, где manifest meta
 
 Их совместная работа с client artifact подтверждена launcher lifecycle integration test
 
-Граница подготовки полного набора объектов на стороне публикации определена в [ADR-0080](../decisions/records/ADR-0080-vanilla-asset-preparation-boundary.md)
+Граница подготовки полного набора объектов на стороне публикации определена в [ADR-0080](../decisions/records/0076-0100/ADR-0080-vanilla-asset-preparation-boundary.md)
 
 `launcher-preparer` получает файл индекса и объекты по HTTPS, проверяет их байты и сохраняет URI источников в подготовленных
-результатах согласно [ADR-0081](../decisions/records/ADR-0081-vanilla-asset-resource-source.md)
+результатах согласно [ADR-0081](../decisions/records/0076-0100/ADR-0081-vanilla-asset-resource-source.md)
 
 `VanillaAssetsMapper` формирует `AssetsIndex` с проверкой соответствия объектов индексу, определением локальных путей и
 сохранением метаданных проверенных ресурсов
 
 `ManagedManifestAssetAssembler` включает подготовленный `AssetsIndex` в JSON-шаблон и возвращает окончательные байты управляемого
-манифеста согласно [ADR-0082](../decisions/records/ADR-0082-managed-manifest-asset-assembly-boundary.md)
+манифеста согласно [ADR-0082](../decisions/records/0076-0100/ADR-0082-managed-manifest-asset-assembly-boundary.md)
 
 Связка получения индекса, проверки объектов и сборки окончательного JSON интеграционно подтверждена с контролируемыми
 HTTP-ответами без обращения к внешней сети
 
 ### Launch metadata
 
-Граница launch metadata arguments зафиксирована в [ADR-0050](../decisions/records/ADR-0050-launch-metadata-arguments-boundary.md)
+Граница launch metadata arguments зафиксирована в [ADR-0050](../decisions/records/0026-0050/ADR-0050-launch-metadata-arguments-boundary.md)
 
 Минимальный launch metadata arguments flow завершен в рамках milestone `v0.7.0`
 

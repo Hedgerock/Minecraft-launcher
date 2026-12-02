@@ -3,6 +3,7 @@
 ### Added
 
 - Documented the shared monotonic deadline boundary
+- Documented the vanilla client artifact preparation boundary
 
 ### Changed
 

@@ -40,10 +40,10 @@ Presentation state управляет доступностью launch action и 
 
 Архитектурные границы зафиксированы в
 
-- [ADR-0052](../decisions/records/ADR-0052-presentation-launch-request-boundary.md)
-- [ADR-0053](../decisions/records/ADR-0053-presentation-launch-state-boundary.md)
-- [ADR-0055](../decisions/records/ADR-0055-presentation-launch-failure-boundary.md)
-- [ADR-0056](../decisions/records/ADR-0056-presentation-launch-completion-boundary.md)
+- [ADR-0052](../decisions/records/0051-0075/ADR-0052-presentation-launch-request-boundary.md)
+- [ADR-0053](../decisions/records/0051-0075/ADR-0053-presentation-launch-state-boundary.md)
+- [ADR-0055](../decisions/records/0051-0075/ADR-0055-presentation-launch-failure-boundary.md)
+- [ADR-0056](../decisions/records/0051-0075/ADR-0056-presentation-launch-completion-boundary.md)
 
 ---
 
@@ -68,7 +68,7 @@ Presentation state управляет доступностью launch action и 
 ### Progress presentation
 
 Передача и отображение текущего этапа принятого presentation launch request реализованы согласно
-[ADR-0058](../decisions/records/ADR-0058-presentation-launch-phase-reporting-boundary.md)
+[ADR-0058](../decisions/records/0051-0075/ADR-0058-presentation-launch-phase-reporting-boundary.md)
 
 Этап не заменяет presentation state или терминальный исход запроса
 
@@ -80,7 +80,7 @@ Presentation state управляет доступностью launch action и 
 ### Presentation error model
 
 Минимальная граница преобразования `LaunchFailure` в безопасное пользовательское представление зафиксирована и реализована
-согласно [ADR-0055](../decisions/records/ADR-0055-presentation-launch-failure-boundary.md)
+согласно [ADR-0055](../decisions/records/0051-0075/ADR-0055-presentation-launch-failure-boundary.md)
 
 Дальнейшее развитие error categories, recovery actions и localization откладывается до появления отдельных подтвержденных
 сценариев

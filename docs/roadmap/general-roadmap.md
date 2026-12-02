@@ -2,9 +2,8 @@
 
 ## Текущий фокус
 
-- Реализовать общий монотонный deadline согласно
-  [ADR-0090](../decisions/records/ADR-0090-shared-monotonic-deadline-boundary.md) перед продолжением подготовки vanilla artifacts
-  для Minecraft 1.21.1
+- Продолжить подготовку первого воспроизводимого технического запуска vanilla Minecraft 1.21.1 согласно
+  [плану развития библиотек](libraries-roadmap.md)
 - Не включать обычный пользовательский запуск без действительных URI управляемого манифеста и подписи и доверенного публичного ключа
 - Не вводить Java installation discovery без подтвержденного сценария
 - Не расширять Java runtime fallback policy до появления подтвержденного сценария несовместимой Java version
@@ -66,3 +65,5 @@
   vanilla Minecraft
 - Завершен milestone `v0.11.0-vanilla-launch-preparation`; подробные итоги зафиксированы
   в [ретроспективе vanilla launch preparation](../retrospective/2026-11-vanilla-launch-preparation.md)
+- Общий монотонный deadline подключен в `launcher-api` и `launcher-preparer` согласно
+  [ADR-0090](../decisions/records/ADR-0090-shared-monotonic-deadline-boundary.md)

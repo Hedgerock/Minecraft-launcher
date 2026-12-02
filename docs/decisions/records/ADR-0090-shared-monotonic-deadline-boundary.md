@@ -6,6 +6,10 @@
 
 Accepted
 
+> Примечание: решение реализовано в итерациях
+> `feat(common): add monotonic deadline primitive`
+> `refactor: reuse shared monotonic deadline for http loading`
+
 ---
 
 ## Контекст

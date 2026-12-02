@@ -343,18 +343,22 @@ environment variables, system properties, process output или process state
 
 ## Reserved modules
 
-`launcher-auth` и `launcher-common` могут оставаться подключенными к Gradle build как
-reserved modules
+`launcher-auth` остается зарезервированным модулем и подключен к Gradle build
 
-Исходный reserved status этих модулей и `launcher-ui` зафиксирован в [ADR-0037](../decisions/records/ADR-0037-reserved-modules-policy.md)
+Исходный reserved status `launcher-auth`, `launcher-common` и `launcher-ui` зафиксирован в
+[ADR-0037](../decisions/records/ADR-0037-reserved-modules-policy.md)
 
 `launcher-ui` больше не является reserved module
 
 После реализации presentation launch boundary он развивается как активный presentation module, но пока сохраняет минимальный
 scope без полноценной UI state model
 
-`launcher-common` не должен использоваться как общий utility module без подтвержденного cross-module сценария или
-architecture/design решения
+`launcher-common` используется для подтвержденных общих примитивов согласно
+[ADR-0090](../decisions/records/ADR-0090-shared-monotonic-deadline-boundary.md)
+
+`MonotonicDeadline` вычисляет остаток временного бюджета для `launcher-api` и `launcher-preparer`
+
+Выбор лимитов, правила ожидания, отмена и обработка ошибок остаются у модулей-потребителей
 
 ---
 
@@ -394,7 +398,7 @@ launcher-ui
     -> launcher-app
         -> launcher-core
             -> launcher-model
-                -> launcher-common
+            -> launcher-common
 
 launcher-ui
     -> launcher-core

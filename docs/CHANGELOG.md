@@ -4,6 +4,10 @@
 
 - Documented the shared monotonic deadline boundary
 
+### Changed
+
+- Reused a shared monotonic deadline for manifest, signature, and vanilla asset HTTP loading
+
 ---
 
 ## v0.11.0 – Vanilla Launch Preparation

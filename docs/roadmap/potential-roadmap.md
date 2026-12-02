@@ -141,7 +141,7 @@ Foundation stabilization завершена
 
 - `launcher-auth` зарезервирован для будущего authentication flow
 - `launcher-ui` активирован как минимальный presentation module после реализации presentation launch boundary
-- `launcher-common` остается строго ограниченным reserved shared primitives module
+- `launcher-common` используется для подтвержденных общих примитивов и не является общим utility module
 
 Добавлять код в `launcher-common` можно только после подтвержденного cross-module сценария или отдельного
 architecture/design decision

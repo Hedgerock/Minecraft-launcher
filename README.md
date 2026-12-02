@@ -44,7 +44,8 @@ native-библиотек, выбор и проверка Java runtime, пост
 - `launcher-ui` содержит JavaFX-интерфейс
 - `launcher-api`, `launcher-downloader`, `launcher-verification`, `launcher-storage`, `launcher-natives` и `launcher-game` содержат
   реализации отдельных инфраструктурных возможностей
-- `launcher-auth` и `launcher-common` остаются зарезервированными модулями
+- `launcher-auth` остается зарезервированным модулем
+- `launcher-common` содержит общие примитивы; `MonotonicDeadline` используется для расчета остатка временного бюджета
 - `launcher-publisher` локальный инструмент подготовки подписи управляемого манифеста и экспорта публичного ключа
 - `launcher-preparer` получает и проверяет vanilla assets, преобразует подготовленные результаты в manifest resources и
   формирует окончательные байты управляемого манифеста из JSON-шаблона

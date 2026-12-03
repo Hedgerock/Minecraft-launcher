@@ -262,6 +262,23 @@ Assembler не записывает файлы и не выполняет под
 
 ---
 
+## Граница подготовки vanilla client artifact
+
+`launcher-preparer` принимает явно выбранную версию и читает `downloads.client` из метаданных этой версии согласно
+[ADR-0091](../decisions/records/0076-0100/ADR-0091-vanilla-client-artifact-preparation-boundary.md)
+
+`HttpVanillaClientArtifactLoader` получает JAR по исходному HTTPS URI без перенаправлений, с единым deadline и локальным
+пределом размера
+
+Размер и SHA-1 проверяются потоково, SHA-256 вычисляется из тех же байтов
+
+`VanillaClientArtifactPreparer` возвращает `FileEntry` с исходным URI, проверенным размером, вычисленным SHA-256 и путем
+`versions/<versionId>/client.jar`
+
+Подготовка не изменяет JSON-шаблон, не подписывает манифест и не запускает игру
+
+---
+
 ## Статус переноса
 
 Сборки конкретных приложений, инфраструктурные фабрики и наборы сервисов находятся в модуле `launcher-app`.

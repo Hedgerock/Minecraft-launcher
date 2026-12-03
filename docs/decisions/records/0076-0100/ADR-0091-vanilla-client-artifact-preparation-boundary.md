@@ -6,6 +6,12 @@
 
 Accepted
 
+> Примечание: решение реализовано в итерациях
+> `feat(preparer): read vanilla client artifact metadata`
+> `feat(preparer): verify vanilla client artifact bytes`
+> `feat(preparer): load and verify vanilla client artifact over HTTPS`
+> `feat(preparer): prepare vanilla client artifact manifest entry`
+
 ---
 
 ## Контекст

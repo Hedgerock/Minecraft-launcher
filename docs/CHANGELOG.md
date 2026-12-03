@@ -4,6 +4,7 @@
 
 - Documented the shared monotonic deadline boundary
 - Documented the vanilla client artifact preparation boundary
+- Added bounded HTTPS preparation of the vanilla client artifact, producing a manifest file entry from verified bytes
 
 ### Changed
 

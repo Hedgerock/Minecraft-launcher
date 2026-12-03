@@ -403,11 +403,19 @@ Manifest-specific контейнер asset resources и необязательн
 
 Сохраняет метаданные и URI после закрытия открытого ресурса
 
-### OpenedVanillaAssetResource
+### OpenedVanillaResource
 
 Объект, связывающий допустимый HTTPS URI ресурса и открытый поток его байтов
 
 Владеет потоком и закрывает его при вызове `close()`
+
+### VanillaClientArtifactPreparer
+
+Компонент подготовки `FileEntry` для client artifact явно выбранной версии vanilla Minecraft
+
+Читает метаданные версии, получает проверенный результат загрузки и формирует относительный путь назначения
+
+Не изменяет JSON-шаблон и не выполняет подписание
 
 ### VanillaAssetsMapper
 

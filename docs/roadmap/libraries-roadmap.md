@@ -4,8 +4,7 @@
 
 ## Текущий план
 
-- Реализовать подготовку vanilla client artifact для Minecraft 1.21.1 согласно
-  [ADR-0091](../decisions/records/0076-0100/ADR-0091-vanilla-client-artifact-preparation-boundary.md)
+- Определить границу включения подготовленного vanilla client artifact в JSON-шаблон управляемого манифеста
 - Другие направления library/native flow возобновлять после появления подтвержденного сценария
 
 ---

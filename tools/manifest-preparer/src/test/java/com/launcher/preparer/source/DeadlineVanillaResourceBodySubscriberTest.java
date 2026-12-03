@@ -22,12 +22,12 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 @Timeout(10)
-class DeadlineVanillaAssetBodySubscriberTest {
+class DeadlineVanillaResourceBodySubscriberTest {
 
     @Test
     void should_reject_null_target_even_when_length_is_zero() {
         //given
-        try (var body = new DeadlineVanillaAssetBodySubscriber(MonotonicDeadline.start(100, () -> 0))) {
+        try (var body = new DeadlineVanillaResourceBodySubscriber(MonotonicDeadline.start(100, () -> 0))) {
             //when & then
             assertThrows(NullPointerException.class, () -> body.read(null, 0, 0));
         }
@@ -38,7 +38,7 @@ class DeadlineVanillaAssetBodySubscriberTest {
     void should_reject_invalid_read_range_without_requesting_data(int offset, int length) {
         //given
         byte[] target = new byte[1];
-        try (var body = new DeadlineVanillaAssetBodySubscriber(MonotonicDeadline.start(100, () -> 0))) {
+        try (var body = new DeadlineVanillaResourceBodySubscriber(MonotonicDeadline.start(100, () -> 0))) {
             RecordingSubscription subscription = new RecordingSubscription(ignored -> {
                 throw new AssertionError("Invalid read range must not request data");
             });
@@ -57,7 +57,7 @@ class DeadlineVanillaAssetBodySubscriberTest {
     void should_read_bytes_into_requested_slice() throws IOException {
         //given
         byte[] target = {9, 9, 9, 9};
-        try (var body = new DeadlineVanillaAssetBodySubscriber(MonotonicDeadline.start(100, () -> 0))) {
+        try (var body = new DeadlineVanillaResourceBodySubscriber(MonotonicDeadline.start(100, () -> 0))) {
             body.onSubscribe(new RecordingSubscription(ignored -> {
                 body.onNext(List.of(ByteBuffer.wrap(new byte[]{1, 2, 3})));
                 body.onComplete();
@@ -75,7 +75,7 @@ class DeadlineVanillaAssetBodySubscriberTest {
     @Test
     void should_request_next_batch_only_after_consuming_current_batch() throws IOException {
         //given
-        try (var body = new DeadlineVanillaAssetBodySubscriber(MonotonicDeadline.start(100, () -> 0))) {
+        try (var body = new DeadlineVanillaResourceBodySubscriber(MonotonicDeadline.start(100, () -> 0))) {
             RecordingSubscription subscription = new RecordingSubscription(requestNumber -> {
                 if (requestNumber == 1) {
                     body.onNext(List.of(
@@ -117,7 +117,7 @@ class DeadlineVanillaAssetBodySubscriberTest {
         MonotonicDeadline deadline = MonotonicDeadline.start(100, nanoTime::get);
         nanoTime.set(60);
 
-        try (var body = new DeadlineVanillaAssetBodySubscriber(deadline)) {
+        try (var body = new DeadlineVanillaResourceBodySubscriber(deadline)) {
             RecordingSubscription subscription = new RecordingSubscription(requestNumber -> {
                 if (requestNumber == 1) {
                     body.onNext(List.of(ByteBuffer.wrap(new byte[]{7})));
@@ -143,7 +143,7 @@ class DeadlineVanillaAssetBodySubscriberTest {
     @Test
     void should_cancel_subscription_and_restore_interrupt_flag_when_read_is_interrupted() {
         //given
-        try (var body = new DeadlineVanillaAssetBodySubscriber(MonotonicDeadline.start(100, () -> 0))) {
+        try (var body = new DeadlineVanillaResourceBodySubscriber(MonotonicDeadline.start(100, () -> 0))) {
             RecordingSubscription subscription = new RecordingSubscription(
                     ignored -> Thread.currentThread().interrupt()
             );
@@ -163,7 +163,7 @@ class DeadlineVanillaAssetBodySubscriberTest {
     @Test
     void should_cancel_unfinished_subscription_when_close() {
         //given
-        var body = new DeadlineVanillaAssetBodySubscriber(MonotonicDeadline.start(100, () -> 0));
+        var body = new DeadlineVanillaResourceBodySubscriber(MonotonicDeadline.start(100, () -> 0));
         RecordingSubscription subscription = new RecordingSubscription(ignored -> {});
         body.onSubscribe(subscription);
 
@@ -179,7 +179,7 @@ class DeadlineVanillaAssetBodySubscriberTest {
     @Test
     void should_cancel_subscription_received_after_close() {
         //given
-        var body = new DeadlineVanillaAssetBodySubscriber(MonotonicDeadline.start(100, () -> 0));
+        var body = new DeadlineVanillaResourceBodySubscriber(MonotonicDeadline.start(100, () -> 0));
         RecordingSubscription subscription = new RecordingSubscription(ignored -> {});
         body.close();
 

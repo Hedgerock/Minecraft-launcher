@@ -281,8 +281,8 @@ class VanillaAssetPreparationIntegrationTest {
             RecordingFetcher fetcher,
             byte[] expectedIndexBytes
     ) throws IOException {
-        HttpVanillaAssetResourceSource resourceSource =
-                new HttpVanillaAssetResourceSource(fetcher);
+        HttpVanillaResourceSource resourceSource =
+                new HttpVanillaResourceSource(fetcher);
 
         HttpVanillaAssetIndexLoader loader =
                 new HttpVanillaAssetIndexLoader(
@@ -366,7 +366,7 @@ class VanillaAssetPreparationIntegrationTest {
         return value.getBytes(StandardCharsets.UTF_8);
     }
 
-    private static final class RecordingFetcher implements VanillaAssetResponseFetcher {
+    private static final class RecordingFetcher implements VanillaResourceResponseFetcher {
 
         private final Map<URI, byte[]> resources;
         private final List<URI> requestedUris = new ArrayList<>();
@@ -389,7 +389,7 @@ class VanillaAssetPreparationIntegrationTest {
             CloseTrackingInputStream stream = new CloseTrackingInputStream(content);
             streams.add(stream);
 
-            return new VanillaAssetResponseFetcher.Response(200, stream);
+            return new VanillaResourceResponseFetcher.Response(200, stream);
         }
     }
 }

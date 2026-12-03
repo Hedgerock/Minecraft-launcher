@@ -20,7 +20,7 @@ import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-class HttpVanillaAssetResourceSourceTest {
+class HttpVanillaResourceSourceTest {
 
     @Test
     void should_preserve_status_failure_when_body_close_fails() {
@@ -31,10 +31,10 @@ class HttpVanillaAssetResourceSourceTest {
                 closeFailure
         );
 
-        VanillaAssetResponseFetcher fetcher = uri -> response(404, inputStream);
+        VanillaResourceResponseFetcher fetcher = uri -> response(404, inputStream);
 
         URI uri = URI.create("https://example.test/source-a?revision=1");
-        HttpVanillaAssetResourceSource source = new HttpVanillaAssetResourceSource(fetcher);
+        HttpVanillaResourceSource source = new HttpVanillaResourceSource(fetcher);
 
         //when & then
         IOException exception = assertThrows(
@@ -52,12 +52,12 @@ class HttpVanillaAssetResourceSourceTest {
         //given
         InterruptedException interruptionFailure =
                 new InterruptedException("Fetch was interrupted");
-        VanillaAssetResponseFetcher fetcher = uri -> {
+        VanillaResourceResponseFetcher fetcher = uri -> {
             throw interruptionFailure;
         };
 
         URI uri = URI.create("https://example.test/source-a?revision=1");
-        HttpVanillaAssetResourceSource source = new HttpVanillaAssetResourceSource(fetcher);
+        HttpVanillaResourceSource source = new HttpVanillaResourceSource(fetcher);
 
         try {
             //when & then
@@ -79,12 +79,12 @@ class HttpVanillaAssetResourceSourceTest {
     void should_propagate_fetch_failure() {
         //given
         IOException failure = new IOException("Failed to fetch");
-        VanillaAssetResponseFetcher fetcher = uri -> {
+        VanillaResourceResponseFetcher fetcher = uri -> {
             throw failure;
         };
 
         URI uri = URI.create("https://example.test/source-a?revision=1");
-        HttpVanillaAssetResourceSource source = new HttpVanillaAssetResourceSource(fetcher);
+        HttpVanillaResourceSource source = new HttpVanillaResourceSource(fetcher);
 
         //when & then
         IOException exception = assertThrows(
@@ -101,10 +101,10 @@ class HttpVanillaAssetResourceSourceTest {
         //given
         CloseTrackingInputStream inputStream = new CloseTrackingInputStream(new byte[0]);
 
-        VanillaAssetResponseFetcher fetcher = uri -> response(statusCode, inputStream);
+        VanillaResourceResponseFetcher fetcher = uri -> response(statusCode, inputStream);
 
         URI uri = URI.create("https://example.test/source-a?revision=1");
-        HttpVanillaAssetResourceSource source = new HttpVanillaAssetResourceSource(fetcher);
+        HttpVanillaResourceSource source = new HttpVanillaResourceSource(fetcher);
 
         //when & then
         IOException exception = assertThrows(
@@ -120,13 +120,13 @@ class HttpVanillaAssetResourceSourceTest {
     void should_reject_invalid_uri_before_fetching() {
         //given
         AtomicBoolean fetchRequested = new AtomicBoolean();
-        VanillaAssetResponseFetcher fetcher = uri -> {
+        VanillaResourceResponseFetcher fetcher = uri -> {
             fetchRequested.set(true);
             return response(200, new ByteArrayInputStream(new byte[0]));
         };
 
         URI uri = URI.create("http://example.test/source-a?revision=1");
-        HttpVanillaAssetResourceSource source = new HttpVanillaAssetResourceSource(fetcher);
+        HttpVanillaResourceSource source = new HttpVanillaResourceSource(fetcher);
 
         //when & then
         assertThrows(
@@ -143,15 +143,15 @@ class HttpVanillaAssetResourceSourceTest {
         CloseTrackingInputStream inputStream = new CloseTrackingInputStream(new byte[100]);
 
         List<URI> requestedUris = new ArrayList<>();
-        VanillaAssetResponseFetcher fetcher = uri -> {
+        VanillaResourceResponseFetcher fetcher = uri -> {
             requestedUris.add(uri);
             return response(200, inputStream);
         };
         URI uri = URI.create("https://example.test/source-a?revision=1");
-        HttpVanillaAssetResourceSource source = new HttpVanillaAssetResourceSource(fetcher);
+        HttpVanillaResourceSource source = new HttpVanillaResourceSource(fetcher);
 
         //when
-        OpenedVanillaAssetResource resource = source.open(uri);
+        OpenedVanillaResource resource = source.open(uri);
 
         //then
         assertEquals(uri, resource.getUri());
@@ -176,10 +176,10 @@ class HttpVanillaAssetResourceSourceTest {
         );
     }
 
-    private VanillaAssetResponseFetcher.Response response(
+    private VanillaResourceResponseFetcher.Response response(
             int statusCode,
             InputStream inputStream
     ) {
-        return new VanillaAssetResponseFetcher.Response(statusCode, inputStream);
+        return new VanillaResourceResponseFetcher.Response(statusCode, inputStream);
     }
 }

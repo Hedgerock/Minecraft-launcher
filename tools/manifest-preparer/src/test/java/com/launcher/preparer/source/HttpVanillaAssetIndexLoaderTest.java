@@ -38,7 +38,7 @@ class HttpVanillaAssetIndexLoaderTest {
     void should_reject_index_before_fetching_when_expected_size_exceeds_limit() {
         //given
         int maxIndexBytes = 16;
-        HttpVanillaAssetResourceSource source = new HttpVanillaAssetResourceSource(uri -> {
+        HttpVanillaResourceSource source = new HttpVanillaResourceSource(uri -> {
             throw new AssertionError("Unexpected request: " + uri);
         });
 
@@ -122,7 +122,7 @@ class HttpVanillaAssetIndexLoaderTest {
     void should_propagate_resource_open_failure() {
         //given
         IOException failure = new IOException("Failed to fetch index");
-        VanillaAssetResponseFetcher fetcher = uri -> {
+        VanillaResourceResponseFetcher fetcher = uri -> {
             throw failure;
         };
 
@@ -260,9 +260,9 @@ class HttpVanillaAssetIndexLoaderTest {
         CloseTrackingInputStream body = new CloseTrackingInputStream(bytes);
         List<URI> requestedUris = new ArrayList<>();
 
-        VanillaAssetResponseFetcher fetcher = uri -> {
+        VanillaResourceResponseFetcher fetcher = uri -> {
             requestedUris.add(uri);
-            return new VanillaAssetResponseFetcher.Response(200, body);
+            return new VanillaResourceResponseFetcher.Response(200, body);
         };
 
         HttpVanillaAssetIndexLoader loader = loader(fetcher, bytes.length);
@@ -290,29 +290,29 @@ class HttpVanillaAssetIndexLoaderTest {
     }
 
     private static HttpVanillaAssetIndexLoader loader(InputStream body) {
-        return loader(uri -> new VanillaAssetResponseFetcher.Response(200, body));
+        return loader(uri -> new VanillaResourceResponseFetcher.Response(200, body));
     }
 
-    private static HttpVanillaAssetIndexLoader loader(VanillaAssetResponseFetcher fetcher) {
+    private static HttpVanillaAssetIndexLoader loader(VanillaResourceResponseFetcher fetcher) {
         return new HttpVanillaAssetIndexLoader(
-                new HttpVanillaAssetResourceSource(fetcher),
+                new HttpVanillaResourceSource(fetcher),
                 new VanillaAssetIndexReader()
         );
     }
 
     private static HttpVanillaAssetIndexLoader loader(
-            VanillaAssetResponseFetcher fetcher,
+            VanillaResourceResponseFetcher fetcher,
             int maxIndexBytes
     ) {
         return new HttpVanillaAssetIndexLoader(
-                new HttpVanillaAssetResourceSource(fetcher),
+                new HttpVanillaResourceSource(fetcher),
                 new VanillaAssetIndexReader(),
                 maxIndexBytes
         );
     }
 
     private static HttpVanillaAssetIndexLoader loaderRejectingFetch() {
-        VanillaAssetResponseFetcher fetcher = uri -> {
+        VanillaResourceResponseFetcher fetcher = uri -> {
             throw new AssertionError("Unexpected request: " + uri);
         };
 

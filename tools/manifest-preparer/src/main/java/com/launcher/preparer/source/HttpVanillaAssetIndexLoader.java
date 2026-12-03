@@ -13,19 +13,19 @@ public final class HttpVanillaAssetIndexLoader {
 
     private static final int DEFAULT_MAX_INDEX_BYTES = 16 * 1024 * 1024;
 
-    private final HttpVanillaAssetResourceSource source;
+    private final HttpVanillaResourceSource source;
     private final VanillaAssetIndexReader reader;
     private final int maxIndexBytes;
 
     public HttpVanillaAssetIndexLoader(
-            HttpVanillaAssetResourceSource source,
+            HttpVanillaResourceSource source,
             VanillaAssetIndexReader reader
     ) {
         this(source, reader, DEFAULT_MAX_INDEX_BYTES);
     }
 
     HttpVanillaAssetIndexLoader(
-            HttpVanillaAssetResourceSource source,
+            HttpVanillaResourceSource source,
             VanillaAssetIndexReader reader,
             int maxIndexBytes
     ) {
@@ -48,7 +48,7 @@ public final class HttpVanillaAssetIndexLoader {
     ) throws IOException {
         validateFields(uri, expectedSha1, expectedSize);
 
-        try (OpenedVanillaAssetResource resource = source.open(uri)) {
+        try (OpenedVanillaResource resource = source.open(uri)) {
             int readLimit = Math.toIntExact(expectedSize + 1);
 
             byte[] bytes = resource.getInput().readNBytes(readLimit);

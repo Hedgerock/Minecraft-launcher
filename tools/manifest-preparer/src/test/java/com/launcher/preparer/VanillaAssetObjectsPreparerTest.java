@@ -4,7 +4,7 @@ import com.launcher.preparer.model.PreparedVanillaAssetObject;
 import com.launcher.preparer.model.VanillaAssetIndex;
 import com.launcher.preparer.model.VanillaAssetObject;
 import com.launcher.preparer.model.VerifiedVanillaAssetObject;
-import com.launcher.preparer.source.OpenedVanillaAssetResource;
+import com.launcher.preparer.source.OpenedVanillaResource;
 import com.launcher.preparer.support.CloseTrackingInputStream;
 import com.launcher.preparer.support.TestDigests;
 import com.launcher.preparer.verifier.VanillaAssetObjectIntegrityException;
@@ -274,7 +274,7 @@ class VanillaAssetObjectsPreparerTest {
         }
 
         @Override
-        public OpenedVanillaAssetResource open(VanillaAssetObject object) throws IOException {
+        public OpenedVanillaResource open(VanillaAssetObject object) throws IOException {
             requested.add(object);
 
             byte[] content = contentByHash.get(object.sha1());
@@ -289,7 +289,7 @@ class VanillaAssetObjectsPreparerTest {
                     ? URI.create("https://example.test/source-a?revision=1")
                     : urls.get(object);
 
-            return new OpenedVanillaAssetResource(
+            return new OpenedVanillaResource(
                     uri,
                     stream
             );

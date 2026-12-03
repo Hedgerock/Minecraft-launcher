@@ -4,7 +4,7 @@ import com.launcher.preparer.model.PreparedVanillaAssetObject;
 import com.launcher.preparer.model.VanillaAssetIndex;
 import com.launcher.preparer.model.VanillaAssetObject;
 import com.launcher.preparer.model.VerifiedVanillaAssetObject;
-import com.launcher.preparer.source.OpenedVanillaAssetResource;
+import com.launcher.preparer.source.OpenedVanillaResource;
 import com.launcher.preparer.verifier.VanillaAssetObjectVerifier;
 
 import java.io.IOException;
@@ -32,7 +32,7 @@ public final class VanillaAssetObjectsPreparer {
         List<PreparedVanillaAssetObject> preparedObjects = new ArrayList<>();
 
         for (VanillaAssetObject object : index.objects()) {
-            try (OpenedVanillaAssetResource resource = source.open(object)) {
+            try (OpenedVanillaResource resource = source.open(object)) {
                 VerifiedVanillaAssetObject verified = verifier.verify(
                         object,
                         resource.getInput()

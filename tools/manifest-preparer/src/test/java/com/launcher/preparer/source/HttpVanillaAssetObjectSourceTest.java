@@ -67,7 +67,7 @@ class HttpVanillaAssetObjectSourceTest {
 
         List<URI> requestedUris = new ArrayList<>();
 
-        VanillaAssetResponseFetcher fetcher = uri -> {
+        VanillaResourceResponseFetcher fetcher = uri -> {
             requestedUris.add(uri);
 
             InputStream body = bodies.get(uri);
@@ -76,7 +76,7 @@ class HttpVanillaAssetObjectSourceTest {
                 throw new IOException("Unexpected URI: " + uri);
             }
 
-            return new VanillaAssetResponseFetcher.Response(200, body);
+            return new VanillaResourceResponseFetcher.Response(200, body);
         };
 
         HttpVanillaAssetObjectSource objectSource =
@@ -91,8 +91,8 @@ class HttpVanillaAssetObjectSourceTest {
 
         //when
         try (
-                OpenedVanillaAssetResource firstResource = objectSource.open(first);
-                OpenedVanillaAssetResource secondResource = objectSource.open(second)
+                OpenedVanillaResource firstResource = objectSource.open(first);
+                OpenedVanillaResource secondResource = objectSource.open(second)
         ) {
             //then
             assertEquals(List.of(firstUri, secondUri), requestedUris);
@@ -110,7 +110,7 @@ class HttpVanillaAssetObjectSourceTest {
         //given
         URI uri = URI.create("https://example.org/path/value/");
         IOException failure = new IOException("Failed to open resource");
-        VanillaAssetResponseFetcher fetcher = u -> {
+        VanillaResourceResponseFetcher fetcher = u -> {
             throw failure;
         };
 
@@ -214,20 +214,20 @@ class HttpVanillaAssetObjectSourceTest {
         assertEquals("uri", exception.getMessage());
     }
 
-    private HttpVanillaAssetResourceSource resourceSource() {
+    private HttpVanillaResourceSource resourceSource() {
         return resourceSource(null);
     }
 
-    private HttpVanillaAssetResourceSource resourceSource(
-            VanillaAssetResponseFetcher fetcher
+    private HttpVanillaResourceSource resourceSource(
+            VanillaResourceResponseFetcher fetcher
     ) {
         return fetcher == null
                 ? (
-                new HttpVanillaAssetResourceSource(uri -> {
+                new HttpVanillaResourceSource(uri -> {
                     throw new AssertionError("Unexpected uri: " + uri);
                 })
                 )
-                : new HttpVanillaAssetResourceSource(fetcher);
+                : new HttpVanillaResourceSource(fetcher);
     }
 
     private static Stream<Arguments> insufficientArguments() {

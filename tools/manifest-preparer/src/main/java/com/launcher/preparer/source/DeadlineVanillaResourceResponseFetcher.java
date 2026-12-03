@@ -17,12 +17,12 @@ import java.util.concurrent.ExecutionException;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 
-final class DeadlineVanillaAssetResponseFetcher implements VanillaAssetResponseFetcher {
+final class DeadlineVanillaResourceResponseFetcher implements VanillaResourceResponseFetcher {
 
     private final HttpClient client;
     private final long timeoutNanos;
 
-    DeadlineVanillaAssetResponseFetcher(
+    DeadlineVanillaResourceResponseFetcher(
             HttpClient client,
             Duration requestTimeout
     ) {
@@ -46,7 +46,7 @@ final class DeadlineVanillaAssetResponseFetcher implements VanillaAssetResponseF
 
         HttpRequest request = HttpRequest.newBuilder(uri).GET().build();
         MonotonicDeadline deadline = MonotonicDeadline.start(timeoutNanos);
-        DeadlineVanillaAssetBodySubscriber body = new DeadlineVanillaAssetBodySubscriber(deadline);
+        DeadlineVanillaResourceBodySubscriber body = new DeadlineVanillaResourceBodySubscriber(deadline);
         CompletableFuture<HttpResponse<InputStream>> exchange =
                 client.sendAsync(request, ignored -> body);
 
@@ -114,7 +114,7 @@ final class DeadlineVanillaAssetResponseFetcher implements VanillaAssetResponseF
     }
 
     private static void abort(
-            DeadlineVanillaAssetBodySubscriber body,
+            DeadlineVanillaResourceBodySubscriber body,
             CompletableFuture<?> exchange,
             Throwable primaryFailure
     ) {

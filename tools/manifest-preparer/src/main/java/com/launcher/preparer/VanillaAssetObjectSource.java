@@ -1,11 +1,11 @@
 package com.launcher.preparer;
 
 import com.launcher.preparer.model.VanillaAssetObject;
-import com.launcher.preparer.source.OpenedVanillaAssetResource;
+import com.launcher.preparer.source.OpenedVanillaResource;
 
 import java.io.IOException;
 
 public interface VanillaAssetObjectSource {
 
-    OpenedVanillaAssetResource open(VanillaAssetObject object) throws IOException;
+    OpenedVanillaResource open(VanillaAssetObject object) throws IOException;
 }

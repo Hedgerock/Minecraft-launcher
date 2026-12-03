@@ -206,14 +206,14 @@ assembly напрямую
 
 `VanillaAssetIndexReader` возвращает `VerifiedVanillaAssetIndex` с разобранным индексом, размером и SHA-256 исходных байтов
 
-`VanillaAssetObjectSource` предоставляет `OpenedVanillaAssetResource`, связывающий URI ресурса и открытый поток его байтов
+`VanillaAssetObjectSource` предоставляет `OpenedVanillaResource`, связывающий URI ресурса и открытый поток его байтов
 
 `VanillaAssetObjectsPreparer` проверяет объекты, закрывает открытые ресурсы и возвращает неизменяемый список `PreparedVanillaAssetObject`,
 сохраняющий URI вместе с результатом проверки
 
 Ошибки получения, проверки или закрытия ресурса останавливают подготовку без возврата частичного результата
 
-`HttpVanillaAssetResourceSource` получает ресурсы по допустимым HTTPS URI и отклоняет HTTP-перенаправления
+`HttpVanillaResourceSource` получает ресурсы по допустимым HTTPS URI и отклоняет HTTP-перенаправления
 
 `launcher-preparer` ограничивает HTTP-загрузку каждого ресурса одним deadline от отправки запроса до завершения тела
 согласно [ADR-0089](../decisions/records/0076-0100/ADR-0089-bounded-vanilla-asset-http-loading.md)

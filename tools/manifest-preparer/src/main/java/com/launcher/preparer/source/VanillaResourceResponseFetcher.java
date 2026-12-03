@@ -6,7 +6,7 @@ import java.net.URI;
 import java.util.Objects;
 
 @FunctionalInterface
-interface VanillaAssetResponseFetcher {
+interface VanillaResourceResponseFetcher {
 
     Response fetch(URI uri) throws IOException, InterruptedException;
 

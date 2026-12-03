@@ -30,10 +30,20 @@ final class VanillaResourceIntegrityVerifier {
 
         byte[] buffer = new byte[BUFFER_SIZE];
         long totalSize = 0;
-        int count;
 
-        while ((count = input.read(buffer)) != -1) {
-            if (count > expectedSize - totalSize) {
+        while (true) {
+            long remaining = expectedSize - totalSize;
+            int readLimit = remaining < buffer.length
+                    ? (int) remaining + 1
+                    : buffer.length;
+
+            int count = input.read(buffer, 0, readLimit);
+
+            if (count == -1) {
+                break;
+            }
+
+            if (count > remaining) {
                 throw integrityFailure.apply("size mismatch");
             }
 
@@ -59,7 +69,7 @@ final class VanillaResourceIntegrityVerifier {
         try {
             return MessageDigest.getInstance(algorithm);
         } catch (NoSuchAlgorithmException e) {
-            throw new IllegalArgumentException(algorithm + " is unavailable");
+            throw new IllegalStateException(algorithm + " is unavailable");
         }
     }
 }

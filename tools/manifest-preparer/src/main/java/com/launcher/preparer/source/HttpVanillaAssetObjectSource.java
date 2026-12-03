@@ -13,19 +13,19 @@ public final class HttpVanillaAssetObjectSource implements VanillaAssetObjectSou
     private static final long DEFAULT_MAX_OBJECT_BYTES = 128L * 1024 * 1024;
 
     private final URI baseUri;
-    private final HttpVanillaAssetResourceSource resourceSource;
+    private final HttpVanillaResourceSource resourceSource;
     private final long maxObjectBytes;
 
     public HttpVanillaAssetObjectSource(
             URI baseUri,
-            HttpVanillaAssetResourceSource resourceSource
+            HttpVanillaResourceSource resourceSource
     ) {
         this(baseUri, resourceSource, DEFAULT_MAX_OBJECT_BYTES);
     }
 
     HttpVanillaAssetObjectSource(
             URI baseUri,
-            HttpVanillaAssetResourceSource resourceSource,
+            HttpVanillaResourceSource resourceSource,
             long maxObjectBytes
     ) {
         this.baseUri = requiredBaseUri(baseUri);
@@ -39,7 +39,7 @@ public final class HttpVanillaAssetObjectSource implements VanillaAssetObjectSou
     }
 
     @Override
-    public OpenedVanillaAssetResource open(VanillaAssetObject object) throws IOException {
+    public OpenedVanillaResource open(VanillaAssetObject object) throws IOException {
         Objects.requireNonNull(object, "object");
 
         if (object.size() > maxObjectBytes) {

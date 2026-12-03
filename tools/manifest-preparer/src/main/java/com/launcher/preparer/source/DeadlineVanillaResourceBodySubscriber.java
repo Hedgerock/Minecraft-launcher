@@ -17,7 +17,7 @@ import java.util.concurrent.CompletionStage;
 import java.util.concurrent.Flow;
 import java.util.concurrent.TimeUnit;
 
-final class DeadlineVanillaAssetBodySubscriber
+final class DeadlineVanillaResourceBodySubscriber
         extends InputStream
         implements HttpResponse.BodySubscriber<InputStream>
 {
@@ -34,7 +34,7 @@ final class DeadlineVanillaAssetBodySubscriber
 
     private final MonotonicDeadline deadline;
 
-    DeadlineVanillaAssetBodySubscriber(MonotonicDeadline deadline) {
+    DeadlineVanillaResourceBodySubscriber(MonotonicDeadline deadline) {
         this.deadline = Objects.requireNonNull(deadline, "deadline");
     }
 

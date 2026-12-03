@@ -8,12 +8,12 @@ import java.io.InputStream;
 import java.net.URI;
 import java.util.Objects;
 
-public final class OpenedVanillaAssetResource implements Closeable {
+public final class OpenedVanillaResource implements Closeable {
 
     private final URI uri;
     private final InputStream input;
 
-    public OpenedVanillaAssetResource(
+    public OpenedVanillaResource(
             URI uri,
             InputStream input
     ) {

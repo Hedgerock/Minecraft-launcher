@@ -9,25 +9,25 @@ import java.net.http.HttpClient;
 import java.time.Duration;
 import java.util.Objects;
 
-public final class HttpVanillaAssetResourceSource {
+public final class HttpVanillaResourceSource {
 
     private static final Duration CONNECT_TIMEOUT = Duration.ofSeconds(5);
     private static final Duration REQUEST_TIMEOUT = Duration.ofMinutes(2);
 
-    private final VanillaAssetResponseFetcher fetcher;
+    private final VanillaResourceResponseFetcher fetcher;
 
-    public HttpVanillaAssetResourceSource() {
+    public HttpVanillaResourceSource() {
         this(defaultFetcher());
     }
 
-    HttpVanillaAssetResourceSource(VanillaAssetResponseFetcher fetcher) {
+    HttpVanillaResourceSource(VanillaResourceResponseFetcher fetcher) {
         this.fetcher = Objects.requireNonNull(fetcher, "fetcher");
     }
 
-    public OpenedVanillaAssetResource open(URI uri) throws IOException {
+    public OpenedVanillaResource open(URI uri) throws IOException {
         URI resourceUri = VanillaResourceUriValidator.requireValid(uri);
 
-        final VanillaAssetResponseFetcher.Response response;
+        final VanillaResourceResponseFetcher.Response response;
 
         try {
             response = fetcher.fetch(resourceUri);
@@ -47,18 +47,18 @@ public final class HttpVanillaAssetResourceSource {
             }
         }
 
-        return new OpenedVanillaAssetResource(
+        return new OpenedVanillaResource(
                 resourceUri,
                 response.body()
         );
     }
 
-    private static VanillaAssetResponseFetcher defaultFetcher() {
+    private static VanillaResourceResponseFetcher defaultFetcher() {
         HttpClient client = HttpClient.newBuilder()
                 .connectTimeout(CONNECT_TIMEOUT)
                 .followRedirects(HttpClient.Redirect.NEVER)
                 .build();
 
-        return new DeadlineVanillaAssetResponseFetcher(client, REQUEST_TIMEOUT);
+        return new DeadlineVanillaResourceResponseFetcher(client, REQUEST_TIMEOUT);
     }
 }

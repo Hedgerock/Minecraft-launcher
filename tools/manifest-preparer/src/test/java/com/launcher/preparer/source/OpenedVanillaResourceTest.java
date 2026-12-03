@@ -17,7 +17,7 @@ import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-class OpenedVanillaAssetResourceTest {
+class OpenedVanillaResourceTest {
 
     @Test
     void should_preserve_uri_and_input() {
@@ -26,8 +26,8 @@ class OpenedVanillaAssetResourceTest {
         InputStream inputStream = inputStream();
 
         //when
-        OpenedVanillaAssetResource resource = assertDoesNotThrow(
-                () -> new OpenedVanillaAssetResource(uri, inputStream)
+        OpenedVanillaResource resource = assertDoesNotThrow(
+                () -> new OpenedVanillaResource(uri, inputStream)
         );
 
         //then
@@ -42,8 +42,8 @@ class OpenedVanillaAssetResourceTest {
         AtomicBoolean closed = new AtomicBoolean();
         InputStream inputStream = inputStream(closed);
 
-        OpenedVanillaAssetResource resource = assertDoesNotThrow(
-                () -> new OpenedVanillaAssetResource(uri, inputStream)
+        OpenedVanillaResource resource = assertDoesNotThrow(
+                () -> new OpenedVanillaResource(uri, inputStream)
         );
 
         //when
@@ -61,7 +61,7 @@ class OpenedVanillaAssetResourceTest {
         IOException failure = new IOException("Failed to close stream");
         InputStream inputStream = inputStream(closed, failure);
 
-        OpenedVanillaAssetResource resource = new OpenedVanillaAssetResource(uri, inputStream);
+        OpenedVanillaResource resource = new OpenedVanillaResource(uri, inputStream);
 
         //when & then
         IOException exception = assertThrows(
@@ -82,7 +82,7 @@ class OpenedVanillaAssetResourceTest {
         //when & then
         IllegalArgumentException exception = assertThrows(
                 IllegalArgumentException.class,
-                () -> new OpenedVanillaAssetResource(uri, inputStream())
+                () -> new OpenedVanillaResource(uri, inputStream())
         );
 
         String expectedMessage = "Resource URI must be an absolute HTTPS URI with a " +
@@ -99,7 +99,7 @@ class OpenedVanillaAssetResourceTest {
         //when & then
         NullPointerException exception = assertThrows(
                 NullPointerException.class,
-                () -> new OpenedVanillaAssetResource(
+                () -> new OpenedVanillaResource(
                         getUri("https://examle.com"),
                         null
                 )
@@ -113,7 +113,7 @@ class OpenedVanillaAssetResourceTest {
         //when & then
         NullPointerException exception = assertThrows(
                 NullPointerException.class,
-                () -> new OpenedVanillaAssetResource(null, inputStream())
+                () -> new OpenedVanillaResource(null, inputStream())
         );
 
         assertEquals("uri", exception.getMessage());
@@ -125,8 +125,8 @@ class OpenedVanillaAssetResourceTest {
         URI uri = getUri("https://example.org/content-value.jar?query=value");
 
         //when
-        OpenedVanillaAssetResource resource = assertDoesNotThrow(
-                () -> new OpenedVanillaAssetResource(uri, inputStream())
+        OpenedVanillaResource resource = assertDoesNotThrow(
+                () -> new OpenedVanillaResource(uri, inputStream())
         );
 
         //then

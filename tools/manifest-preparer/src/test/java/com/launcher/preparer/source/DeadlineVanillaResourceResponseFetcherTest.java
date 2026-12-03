@@ -18,7 +18,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 @Timeout(30)
-class DeadlineVanillaAssetResponseFetcherTest {
+class DeadlineVanillaResourceResponseFetcherTest {
 
     private static final Duration HEADER_DEADLINE = Duration.ofSeconds(3);
     private static final Duration BODY_DEADLINE = Duration.ofSeconds(5);
@@ -43,8 +43,8 @@ class DeadlineVanillaAssetResponseFetcherTest {
             });
             server.start();
 
-            DeadlineVanillaAssetResponseFetcher fetcher =
-                    new DeadlineVanillaAssetResponseFetcher(client, HEADER_DEADLINE);
+            DeadlineVanillaResourceResponseFetcher fetcher =
+                    new DeadlineVanillaResourceResponseFetcher(client, HEADER_DEADLINE);
 
             try {
                 //when & then
@@ -75,9 +75,9 @@ class DeadlineVanillaAssetResponseFetcherTest {
             server.registerPausedBody(path, 200, expected, SERVER_PAUSE_LIMIT);
             server.start();
 
-            DeadlineVanillaAssetResponseFetcher fetcher =
-                    new DeadlineVanillaAssetResponseFetcher(client, BODY_DEADLINE);
-            VanillaAssetResponseFetcher.Response response = fetcher.fetch(server.uri(path));
+            DeadlineVanillaResourceResponseFetcher fetcher =
+                    new DeadlineVanillaResourceResponseFetcher(client, BODY_DEADLINE);
+            VanillaResourceResponseFetcher.Response response = fetcher.fetch(server.uri(path));
 
             try (InputStream body = response.body()) {
                 //when
@@ -111,11 +111,11 @@ class DeadlineVanillaAssetResponseFetcherTest {
 
             server.start();
 
-            DeadlineVanillaAssetResponseFetcher fetcher =
-                    new DeadlineVanillaAssetResponseFetcher(client, BODY_DEADLINE);
+            DeadlineVanillaResourceResponseFetcher fetcher =
+                    new DeadlineVanillaResourceResponseFetcher(client, BODY_DEADLINE);
 
             //when
-            VanillaAssetResponseFetcher.Response response = fetcher.fetch(server.uri(path));
+            VanillaResourceResponseFetcher.Response response = fetcher.fetch(server.uri(path));
 
             try (InputStream body = response.body()) {
                 byte[] received = body.readAllBytes();
